@@ -18,7 +18,7 @@ The class hierarchy has three conceptual layers:
 
 The inheritance flows like this:
 
-```
+```text
 ResourceConstants
   └── Resource                  ← cluster-scoped resources (Node, Namespace, StorageClass, ClusterRole, …)
         └── NamespacedResource  ← namespace-scoped resources (Pod, Deployment, ConfigMap, Secret, Route, …)

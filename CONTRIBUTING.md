@@ -45,21 +45,24 @@ and published by `.github/workflows/docs.yml` on every push to `main` that touch
 
 - sources: `docs/*.md` and the sidebar order in `docs/nav.json`
 
-**Never run pi-docsite in a pull request.** Its output is not tracked — the Action builds it on
+**Never commit generated pi-docsite output in a pull request.** Its output is not tracked — the Action builds it on
 `main`. `.github/workflows/docs-guard.yml` rejects any PR that adds, modifies, copies or renames a
 path under `docs/` other than `**/*.md` and `nav.json` (deletions are allowed).
 
 To build locally for debugging — the output is gitignored, so it never shows up in `git status`:
 
 ```bash
-uvx pi-docsite@4.18.0 --docs-dir docs \
+uvx pi-docsite@latest --docs-dir docs \
   --project-name openshift-python-wrapper \
   --repo-url https://github.com/RedHatQE/openshift-python-wrapper \
   --tagline "Manage OpenShift and Kubernetes resources with clean, Pythonic code instead of raw API calls"
 ```
 
-The version is pinned to the one `.github/workflows/docs.yml` publishes with, so a local build
-matches the site; bump both together after reviewing a release.
+To validate in memory without writing files:
+
+```bash
+uvx pi-docsite@latest --check
+```
 
 `--repo-url` matters: pi-docsite otherwise derives it from the local `origin`, so building from a
 fork rewrites every repository link. The tagline is the description shown in the sidebar and in
