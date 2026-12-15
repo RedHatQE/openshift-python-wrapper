@@ -210,7 +210,7 @@ for i in range(100):
 
 Validation errors include three key pieces of information:
 
-```
+```text
 Resource validation failed for Pod/my-pod
   Field: spec.containers[0].image
   Error: 123 is not of type 'string'
@@ -246,7 +246,7 @@ If validation passes but the API still rejects your resource, the issue is likel
 
 If no schema is bundled for a resource kind, `validate()` silently succeeds instead of raising an error. A debug-level log message is emitted:
 
-```
+```text
 No schema found for MyCustomResource, skipping validation
 ```
 

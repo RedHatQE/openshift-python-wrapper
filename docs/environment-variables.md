@@ -213,7 +213,7 @@ When set, `deploy()` checks whether the target resource already exists on the cl
 
 **Value format:**
 
-```
+```text
 {<Kind>: {<name>: <namespace>}}
 ```
 

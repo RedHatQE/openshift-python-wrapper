@@ -2,7 +2,7 @@
 
 The `class-generator` command generates Python wrapper classes for Kubernetes and OpenShift resources. It is installed as a console script entry point from the `openshift-python-wrapper` package.
 
-```
+```toml
 class-generator = "class_generator.cli:main"
 ```
 
@@ -19,7 +19,7 @@ uv tool install openshift-python-wrapper
 
 ## Synopsis
 
-```
+```bash
 class-generator [OPTIONS]
 ```
 
@@ -54,7 +54,7 @@ class-generator -k Deployment,Pod,ConfigMap
 
 When multiple kinds share the same Kind name but belong to different API groups (e.g., `DNS` from `config.openshift.io` and `operator.openshift.io`), separate files are generated with API group suffixes:
 
-```
+```text
 dns_config_openshift_io.py
 dns_operator_openshift_io.py
 ```
@@ -358,7 +358,7 @@ class-generator --regenerate-all --filter "Pod*"
 
 Output summary:
 
-```
+```text
 Regeneration complete: 195 succeeded, 2 failed
 Backup files stored in: .backups/backup-20260705-143022
 ```

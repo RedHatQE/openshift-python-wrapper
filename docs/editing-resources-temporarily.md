@@ -167,7 +167,7 @@ editor.restore()
 
 `ResourceEditor` automatically detects when a patch produces no actual changes. If the patch values already match the resource's current state, the resource is skipped entirely and a warning is logged:
 
-```
+```text
 ResourceEdit: no diff found in patch for my-resource -- skipping
 ```
 

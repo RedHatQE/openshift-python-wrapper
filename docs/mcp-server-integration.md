@@ -91,7 +91,7 @@ This bypasses the installed entry point and runs the server module directly, whi
 
 Ask your AI assistant to list resources — the MCP server exposes a `list_resources` tool that supports type filtering, namespaces, label selectors, and limits.
 
-```
+```text
 Prompt: "List all pods in the openshift-monitoring namespace with label app=prometheus"
 ```
 
@@ -109,7 +109,7 @@ Returned data includes name, namespace, UID, creation timestamp, labels, phase, 
 
 Retrieve a single resource with full metadata, status, and optionally the raw YAML or JSON.
 
-```
+```text
 Prompt: "Show me the deployment 'api-server' in namespace 'production' as YAML"
 ```
 
@@ -130,7 +130,7 @@ The `info` format (default) returns structured metadata plus resource-specific d
 
 Ask the AI to create resources — it can use either YAML content or structured spec parameters.
 
-```
+```text
 Prompt: "Create a ConfigMap called 'app-settings' in the 'staging' namespace with keys
 database_host=db.staging.svc and log_level=debug"
 ```
@@ -175,7 +175,7 @@ spec:
 
 Deploy a complete application stack from a single YAML block containing multiple resources.
 
-```
+```text
 Prompt: "Apply this manifest to create a namespace, deployment, and service for my app"
 ```
 
@@ -232,7 +232,7 @@ The response includes a summary with `total_resources`, `successful`, and `faile
 
 Modify existing resources using merge or strategic-merge patches.
 
-```
+```text
 Prompt: "Scale the 'web-frontend' deployment in 'production' to 5 replicas"
 ```
 
@@ -254,7 +254,7 @@ The `patch_type` parameter controls the content type: `"merge"` uses `applicatio
 
 Remove resources with optional wait-for-deletion behavior.
 
-```
+```text
 Prompt: "Delete the pod 'debug-pod' in namespace 'default' and wait for it to be gone"
 ```
 
@@ -270,7 +270,7 @@ If the resource doesn't exist, the server returns a success response with a warn
 
 Fetch logs from running or crashed pods with filtering options.
 
-```
+```text
 Prompt: "Show me the last 200 lines of logs from pod 'api-server-7f8b9c' container 'app'
 in namespace 'production'"
 ```
@@ -289,7 +289,7 @@ get_pod_logs(name="api-server-7f8b9c", namespace="production", container="app", 
 
 Run diagnostic commands inside a running pod container.
 
-```
+```text
 Prompt: "Check the nginx config in pod 'web-server' namespace 'production'"
 ```
 
@@ -307,7 +307,7 @@ The response includes `stdout`, `stderr`, and `returncode`. If the command fails
 
 Retrieve Kubernetes events related to a specific resource for troubleshooting.
 
-```
+```text
 Prompt: "Show me the events for pod 'crashloop-pod' in 'default' namespace"
 ```
 
@@ -323,7 +323,7 @@ Events are filtered using field selectors on `involvedObject.name`, `involvedObj
 
 Combine multiple MCP tools in sequence to diagnose pod issues — the AI assistant will chain these calls automatically.
 
-```
+```text
 Prompt: "Pod 'payment-svc-6d4f8' in namespace 'checkout' keeps crashing. Help me figure out why."
 ```
 

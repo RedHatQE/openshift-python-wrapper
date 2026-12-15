@@ -298,7 +298,7 @@ class-generator -k Deployment -v
 
 If the kind you request is not in the local schema cache, the CLI prompts you:
 
-```
+```text
 deployment not found in schema mapping, Do you want to run --update-schema and retry? [Y/N]:
 ```
 
@@ -310,7 +310,7 @@ Answering `y` triggers a schema update and retries generation automatically.
 
 If a generated resource uses an API group or version that hasn't been registered in the base `Resource` class, the generator logs a warning like:
 
-```
+```text
 Missing API Group in Resource
 Please add `Resource.ApiGroup.MY_GROUP_IO = my-group.io` manually into
 ocp_resources/resource.py under Resource class > ApiGroup class.

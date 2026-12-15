@@ -58,7 +58,7 @@ from ocp_resources.exceptions import ExecOnPodError
 
 **String representation:**
 
-```
+```text
 Command execution failure: ['ls', '/nonexistent'], RC: 2, OUT: , ERR: ls: cannot access '/nonexistent'
 ```
 
@@ -112,7 +112,7 @@ from ocp_resources.exceptions import MissingRequiredArgumentError
 
 **String representation:**
 
-```
+```text
 Missing required argument/s. Either provide yaml_file, kind_dict or pass self.containers
 ```
 
@@ -164,7 +164,7 @@ from ocp_resources.exceptions import MissingClientError
 
 **String representation:**
 
-```
+```text
 client is required. Pass a DynamicClient from get_client() or get_client(fake=True).
 ```
 
@@ -219,7 +219,7 @@ from ocp_resources.exceptions import ResourceTeardownError
 
 **String representation:**
 
-```
+```text
 Failed to execute teardown for resource <resource>
 ```
 
@@ -280,13 +280,13 @@ from ocp_resources.exceptions import ValidationError
 
 **String representation:**
 
-```
+```text
 Validation error at 'spec.containers[0].image': Invalid type
 ```
 
 When `path` is empty:
 
-```
+```text
 Validation error: Field is required
 ```
 
@@ -385,7 +385,7 @@ from ocp_resources.exceptions import ConditionError
 
 **String representation:**
 
-```
+```text
 Deployment my-deploy reached stop_condition 'Failed' in status 'True':
 {'type': 'Failed', 'status': 'True', 'reason': 'DeadlineExceeded', 'message': '...'}
 ```
@@ -531,7 +531,7 @@ from ocp_resources.exceptions import MissingResourceError
 
 **String representation:**
 
-```
+```text
 Failed to generate resource: my-resource
 ```
 
@@ -575,7 +575,7 @@ from ocp_resources.exceptions import MissingTemplateVariables
 
 **String representation:**
 
-```
+```text
 Missing variables image for template tests/manifests/vm.yaml
 ```
 
