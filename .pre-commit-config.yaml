@@ -7,6 +7,7 @@ default_language_version:
 ci:
   autofix_prs: false
   autoupdate_commit_msg: "ci: [pre-commit.ci] pre-commit autoupdate"
+  skip: [pi-docsite-check]
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -62,3 +63,27 @@ repos:
       - id: mypy
         exclude: ^(tests/|examples/|docs/)
         additional_dependencies: ["types-PyYAML", "types-requests"]
+
+  - repo: local
+    hooks:
+      - id: pi-docsite-check
+        name: pi-docsite --check (validate docs/*.md and rendered HTML)
+        language: system
+        entry: >-
+          bash -euo pipefail -c '
+          if [ "$#" -gt 0 ]; then
+            uvx pi-docsite@latest --check --docs-dir docs;
+          elif [ -n "${PRE_COMMIT_FROM_REF:-}" ] && [ -n "${PRE_COMMIT_TO_REF:-}" ]; then
+            deleted=$(git -c core.quotepath=false diff --no-renames --diff-filter=D --name-only "$PRE_COMMIT_FROM_REF" "$PRE_COMMIT_TO_REF" -- docs);
+            if grep -Eq "^docs/.*\.(md|json)$" <<< "$deleted"; then
+              uvx pi-docsite@latest --check --docs-dir docs;
+            fi;
+          else
+            deleted=$(git -c core.quotepath=false diff --cached --no-renames --diff-filter=D --name-only -- docs);
+            if grep -Eq "^docs/.*\.(md|json)$" <<< "$deleted"; then
+              uvx pi-docsite@latest --check --docs-dir docs;
+            fi;
+          fi' _
+        files: ^docs/.*\.(md|json)$
+        always_run: true
+        require_serial: true
