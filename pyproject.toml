@@ -104,6 +104,7 @@ dependencies = [
   "timeout-sampler>=0.0.46",
   "xmltodict>=0.13.0",
   "fastmcp>=4.1.0",
+  "httpx2>=2.18.0",
   "authlib>=1.9.0",
 ]
 
