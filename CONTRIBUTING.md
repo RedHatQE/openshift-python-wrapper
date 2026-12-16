@@ -64,8 +64,8 @@ To validate in memory without writing files:
 uvx pi-docsite@latest --check --docs-dir docs
 ```
 
-Both the local `pi-docsite-check` pre-commit hook and `.github/workflows/docs-check.yml` run this
-check automatically when `docs/` files change.
+Both the local `pi-docsite-check` pre-commit hook and `.github/workflows/docs-guard.yml` run this
+check automatically on docs changes.
 
 `--repo-url` matters: pi-docsite otherwise derives it from the local `origin`, so building from a
 fork rewrites every repository link. The tagline is the description shown in the sidebar and in

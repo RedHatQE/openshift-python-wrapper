@@ -2,24 +2,30 @@ name: Docs Guard
 
 # pull_request_target, NOT pull_request: with `pull_request` the workflow definition is taken from
 # the PR under review, so a PR could keep this job's name and replace the check with `exit 0` in the
-# same change that adds generated docs. `pull_request_target` always runs the copy on the base
-# branch, so the check cannot be rewritten by the change it is checking.
+# same change that adds generated docs or breaks docs/*.md. `pull_request_target` always runs the
+# copy on the base branch, so neither check can be rewritten by the change it is inspecting.
 #
-# Nothing from the PR is checked out or executed: the changed paths are read from the REST API and
-# filtered in jq. That keeps PR code (and a repository token in .git/config) out of reach, and it
-# sidesteps git's path quoting — an API path arrives as a JSON string, so a non-ASCII or
-# newline-containing name cannot dodge the patterns below.
+# `no-generated-docs` checks out nothing at all: changed paths are read from the REST API and
+# filtered in jq. `pi-docsite-check` runs only after `no-generated-docs` passes, sparse-checks out
+# ONLY `/docs/` from `refs/pull/<N>/head` (verified against event `head.sha`, symlinks rejected,
+# `persist-credentials: false`, `contents: read`, `UV_NO_CONFIG: "1"`), and validates Markdown and
+# `nav.json` as data without checking out or executing any PR code or repo config.
 #
-# Consequence: because the base branch has no copy of this file yet, the check does not run on the
-# PR that introduces it; it applies to every PR opened after it lands.
+# Consequence: because `pull_request_target` runs the base-branch workflow, updates to this file
+# take effect on PRs opened after the change lands on `main`.
 on: pull_request_target
 
-permissions:
-  pull-requests: read
+concurrency:
+  group: docs-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
 
 jobs:
   no-generated-docs:
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
     steps:
       - name: Reject generated docs in the PR
         env:
@@ -74,3 +80,35 @@ jobs:
             exit 1
           fi
           echo "No generated docs in the diff."
+
+  pi-docsite-check:
+    needs: no-generated-docs
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Sparse-checkout PR docs/ only
+        uses: actions/checkout@v7
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/head
+          persist-credentials: false
+          sparse-checkout: /docs/
+          sparse-checkout-cone-mode: false
+          path: pr-docs
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Validate docs with pi-docsite --check
+        env:
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          UV_NO_CONFIG: "1"
+        run: |
+          set -euo pipefail
+          actual_sha="$(git -C pr-docs rev-parse HEAD)"
+          if [ "$actual_sha" != "$PR_HEAD_SHA" ]; then
+            echo "::error::Checked-out PR ref ($actual_sha) does not match event head SHA ($PR_HEAD_SHA)."
+            exit 1
+          fi
+          if [ -d pr-docs/docs ] && [ -n "$(find pr-docs/docs -type l)" ]; then
+            echo "::error::Symlinks under docs/ are not allowed."
+            exit 1
+          fi
+          uvx pi-docsite@latest --check --docs-dir pr-docs/docs
