@@ -7,6 +7,7 @@ default_language_version:
 ci:
   autofix_prs: false
   autoupdate_commit_msg: "ci: [pre-commit.ci] pre-commit autoupdate"
+  skip: [pi-docsite-check]
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -62,3 +63,12 @@ repos:
       - id: mypy
         exclude: ^(tests/|examples/|docs/)
         additional_dependencies: ["types-PyYAML", "types-requests"]
+
+  - repo: local
+    hooks:
+      - id: pi-docsite-check
+        name: pi-docsite --check (validate docs/*.md and rendered HTML)
+        language: system
+        entry: uvx pi-docsite@latest --check --docs-dir docs
+        pass_filenames: false
+        files: ^docs/.*\.(md|json)$
