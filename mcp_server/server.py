@@ -16,8 +16,17 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from fastmcp import FastMCP
 from simple_logger.logger import get_logger, logging
+
+try:
+    from fastmcp import FastMCP
+except ModuleNotFoundError as exc:
+    if (exc.name or "").split(".")[0] == "fastmcp":
+        raise ModuleNotFoundError(
+            f"openshift-mcp-server requires the 'mcp' extra: install 'openshift-python-wrapper[mcp]' ({exc}).",
+            name=exc.name,
+        ) from exc
+    raise
 
 import ocp_resources
 from ocp_resources.event import Event

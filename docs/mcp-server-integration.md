@@ -19,7 +19,7 @@ Connect your Cursor IDE to your cluster so the AI assistant can list, create, up
 
 After saving, restart Cursor and reference the server with `@openshift-python-wrapper` in your prompts. The server uses your active kubeconfig context automatically.
 
-> **Note:** The `openshift-mcp-server` command is installed as a script entry point when you install the package. See [Installing and Creating Your First Resource](quickstart.html) for installation instructions.
+> **Note:** Install the package with the `mcp` extra (`openshift-python-wrapper[mcp]`) to use the `openshift-mcp-server` command. See [Installing and Creating Your First Resource](quickstart.html) for installation instructions.
 
 ## Configure the MCP Server for Claude Desktop
 
@@ -68,7 +68,7 @@ Run the server directly from a cloned repository for development or testing.
 ```bash
 git clone https://github.com/RedHatQE/openshift-python-wrapper.git
 cd openshift-python-wrapper
-uv run mcp_server/server.py
+uv run --extra mcp mcp_server/server.py
 ```
 
 For MCP client configuration when running from source:
@@ -78,7 +78,7 @@ For MCP client configuration when running from source:
   "mcpServers": {
     "openshift-python-wrapper": {
       "command": "uv",
-      "args": ["run", "mcp_server/server.py"],
+      "args": ["run", "--extra", "mcp", "mcp_server/server.py"],
       "cwd": "/path/to/openshift-python-wrapper"
     }
   }
@@ -370,7 +370,7 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-This uses the same stdio transport that AI assistants use. The `FastMCPClient` is provided by the `fastmcp` library, which is already a dependency of openshift-python-wrapper.
+This uses the same stdio transport that AI assistants use. The `FastMCPClient` is provided by the `fastmcp` library, which is installed via the `mcp` extra (`openshift-python-wrapper[mcp]`).
 
 ## Debug MCP Server Issues
 

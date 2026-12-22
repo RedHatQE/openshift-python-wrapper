@@ -11,17 +11,17 @@ The output will be:
 
 ## Installation
 
-Install [uv](https://github.com/astral-sh/uv)
+`class-generator` is a contributor tool run from a source checkout (its dependencies are in the `dev` dependency group).
+
+Install [uv](https://github.com/astral-sh/uv), clone the repository, and sync dependencies:
 
 ```bash
- uv tool install openshift-python-wrapper
+git clone https://github.com/RedHatQE/openshift-python-wrapper.git
+cd openshift-python-wrapper
+uv sync
 ```
 
-- Using `pip`
-
-```bash
-python3 -m pip install openshift-python-wrapper
-```
+Run it with `uv run class-generator ...` (or activate `.venv` to invoke `class-generator` directly).
 
 For shell completion Add this to ~/.bashrc or ~/.zshrc:
 
