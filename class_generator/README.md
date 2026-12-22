@@ -34,7 +34,7 @@ if type class-generator > /dev/null; then eval "$(_CLASS_GENERATOR_COMPLETE=zsh_
 - All available options:
 
 ```bash
-class-generator --help
+uv run class-generator --help
 ```
 
 ### Generating classes for specific resources
@@ -43,7 +43,7 @@ class-generator --help
   - `--kind` can process multiple kinds at the same command, pass `--kind <kind1>,<kind2>,<kind3>`
 
 ```bash
-class-generator --kind <kind>
+uv run class-generator --kind <kind>
 ```
 
 - Review the resource file; make sure that the filename and attribute names are named correctly. For example:
@@ -55,7 +55,7 @@ class-generator --kind <kind>
 When regenerating or updating existing resource files, you can use the `--overwrite` flag along with `--backup` to create a backup of existing files before overwriting them:
 
 ```bash
-class-generator --kind <kind> --overwrite --backup
+uv run class-generator --kind <kind> --overwrite --backup
 ```
 
 This creates a timestamped backup in `.backups/backup-YYYYMMDD-HHMMSS/` preserving the original directory structure of your files.
@@ -65,7 +65,7 @@ This creates a timestamped backup in `.backups/backup-YYYYMMDD-HHMMSS/` preservi
 When regenerating all resources, backups are also stored in the unified `.backups/` directory:
 
 ```bash
-class-generator --regenerate-all --backup
+uv run class-generator --regenerate-all --backup
 ```
 
 All backups preserve the original directory structure, making it easy to restore specific files or entire directories if needed.
@@ -76,17 +76,17 @@ To check whether existing resource files were produced by class-generator (i.e. 
 
 ```bash
 # Verify specific kinds
-class-generator --verify --kind <kind1>,<kind2>
+uv run class-generator --verify --kind <kind1>,<kind2>
 
 # Verify all generated resources (only files with the generated marker are checked)
-class-generator --verify-all
+uv run class-generator --verify-all
 
 # Verify only resources changed relative to the branch's base —
 # use this to verify that PR/branch changes were produced by class-generator
-class-generator --verify-changed [--base <ref>]
+uv run class-generator --verify-changed [--base <ref>]
 
 # Narrow the scope with a glob filter
-class-generator --verify-all --filter 'Pod*'
+uv run class-generator --verify-all --filter 'Pod*'
 ```
 
 The command exits with code `0` when all files match, and code `1` listing the drifted files otherwise. Each drifted file is reported with a unified diff and a drift classification: `blank lines`, `docstring add`/`docstring delete`, `code add`/`code delete` (lines regeneration would introduce/remove), `signature code add`/`signature code remove` (`__init__` parameters added/removed — additions are non-breaking because every generated parameter carries a default, removals are not), `breaking change` (a parameter was removed, so callers passing it get a `TypeError`), and `schema incomplete` (the rendered class lost every parameter, meaning a schema `$ref` could not be resolved — flagged in addition to, not instead of, `breaking change`). A drifted file was either hand-edited inside the generated markers, or the generator/template changed since it was last generated — regenerate it with `class-generator --kind <Kind> --overwrite` instead of editing it manually.
@@ -97,11 +97,11 @@ All verify modes accept `--classification` to report (and fail on) only drifted 
 
 ```bash
 # failed files whose drift includes blank-lines drift (possibly among others)
-class-generator --verify-all --classification "blank lines"
+uv run class-generator --verify-all --classification "blank lines"
 
 # failed files whose drift is only blank lines and/or code add, nothing else
 # (e.g. "blank lines" alone, "code add" alone, or both)
-class-generator --verify-all --classification "blank lines,code add" --match
+uv run class-generator --verify-all --classification "blank lines,code add" --match
 ```
 
 Without `--match`, a file matches when its drift contains **at least one** of the given classifications. With `--match`, the file's drift must be **within** the given set — every classification the file has must be one of the given ones; files with additional classifications are excluded. Drifted files hidden by the filter are counted in the summary but do not fail the run.
@@ -119,19 +119,19 @@ The class-generator can automatically discover resources in your cluster that do
 - Discover missing resources and generate a coverage report:
 
 ```bash
-class-generator --discover-missing
+uv run class-generator --discover-missing
 ```
 
 - Generate JSON output for CI/CD integration:
 
 ```bash
-class-generator --discover-missing --json
+uv run class-generator --discover-missing --json
 ```
 
 - Disable caching to force fresh discovery:
 
 ```bash
-class-generator --discover-missing --no-cache
+uv run class-generator --discover-missing --no-cache
 ```
 
 Discovery results are cached for 24 hours in `~/.cache/openshift-python-wrapper/` to improve performance.
@@ -192,7 +192,7 @@ Discovery results are cached for 24 hours to improve performance. Cache location
 - Replace `Pod` with the kind you want to add to the tests
 
 ```bash
-class-generator --kind Pod --add-tests
+uv run class-generator --kind Pod --add-tests
 ```
 
 ## Update schema files
@@ -221,7 +221,7 @@ Login to the cluster using admin user and password.
 Update the entire schema from the connected cluster:
 
 ```bash
-class-generator --update-schema
+uv run class-generator --update-schema
 ```
 
 This fetches all resource schemas from the cluster and updates the local cache.
@@ -233,7 +233,7 @@ This fetches all resource schemas from the cluster and updates the local cache.
 Update the schema for a single resource without affecting others:
 
 ```bash
-class-generator --update-schema-for LlamaStackDistribution
+uv run class-generator --update-schema-for LlamaStackDistribution
 ```
 
 This is useful when:
@@ -245,7 +245,7 @@ This is useful when:
 After updating the schema, regenerate the class:
 
 ```bash
-class-generator --kind LlamaStackDistribution --overwrite
+uv run class-generator --kind LlamaStackDistribution --overwrite
 ```
 
 **Note:** `--update-schema` and `--update-schema-for` are mutually exclusive. Use one or the other, not both.

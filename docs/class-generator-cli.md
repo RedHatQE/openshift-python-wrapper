@@ -47,10 +47,10 @@ When a kind is not found in the local schema mapping file, the CLI interactively
 
 ```bash
 # Single kind
-class-generator -k Pod
+uv run class-generator -k Pod
 
 # Multiple kinds (processed in parallel)
-class-generator -k Deployment,Pod,ConfigMap
+uv run class-generator -k Deployment,Pod,ConfigMap
 ```
 
 When multiple kinds share the same Kind name but belong to different API groups (e.g., `DNS` from `config.openshift.io` and `operator.openshift.io`), separate files are generated with API group suffixes:
@@ -73,7 +73,7 @@ dns_operator_openshift_io.py
 Override the output file path for the generated Python module. If not provided, the filename is derived from the Kind using `convert_camel_case_to_snake_case`.
 
 ```bash
-class-generator -k Pod -o my_custom_pod.py
+uv run class-generator -k Pod -o my_custom_pod.py
 ```
 
 > **Note:** When generating multiple comma-separated kinds, the `--output-file` value applies to all kinds. For independent output paths, run separate commands.
@@ -92,7 +92,7 @@ Overwrite an existing output file. Without this flag, if the target file already
 When overwriting, any user-added code blocks (code after the `# End of generated code` marker) and user imports are preserved in the regenerated file.
 
 ```bash
-class-generator -k Pod --overwrite
+uv run class-generator -k Pod --overwrite
 ```
 
 ---
@@ -107,7 +107,7 @@ class-generator -k Pod --overwrite
 Preview the generated output without writing any files. The generated Python code is printed to the console with syntax highlighting and line numbers using Rich.
 
 ```bash
-class-generator -k Pod --dry-run
+uv run class-generator -k Pod --dry-run
 ```
 
 ---
@@ -123,7 +123,7 @@ class-generator -k Pod --dry-run
 Create a timestamped backup of existing files before overwriting or regenerating. Backups are stored in `.backups/backup-YYYYMMDD-HHMMSS/` preserving the original directory structure.
 
 ```bash
-class-generator -k Pod --overwrite --backup
+uv run class-generator -k Pod --overwrite --backup
 ```
 
 > **Note:** Using `--backup` without either `--regenerate-all` or `--overwrite` results in a constraint error.
@@ -146,7 +146,7 @@ Generate test files for the specified Kind and run them. This performs two actio
 2. Runs the generated test file using `uv run --group tests pytest class_generator/tests/test_class_generator.py`.
 
 ```bash
-class-generator -k Pod --add-tests
+uv run class-generator -k Pod --add-tests
 ```
 
 > **Warning:** `--add-tests` cannot be used without `-k`/`--kind`. Running `class-generator --add-tests` alone exits with a non-zero status.
@@ -180,10 +180,10 @@ When used alone, exits after updating. When combined with `--generate-missing`, 
 
 ```bash
 # Update schema only
-class-generator --update-schema
+uv run class-generator --update-schema
 
 # Update schema then generate missing resources
-class-generator --update-schema --generate-missing
+uv run class-generator --update-schema --generate-missing
 ```
 
 > **Note:** When `--update-schema` is used without `--generate-missing`, it cannot be combined with `-k`, `--discover-missing`, `--coverage-report`, `--dry-run`, `--overwrite`, `-o`, `--add-tests`, or `--regenerate-all`.
@@ -204,7 +204,7 @@ Update the schema for a single resource Kind without affecting other resources. 
 This fetches only the API paths relevant to the specified Kind, updates (or adds) its schema in the mapping file, and exits.
 
 ```bash
-class-generator --update-schema-for LlamaStackDistribution
+uv run class-generator --update-schema-for LlamaStackDistribution
 ```
 
 Use cases:
@@ -215,8 +215,8 @@ Use cases:
 After updating, regenerate the class:
 
 ```bash
-class-generator --update-schema-for LlamaStackDistribution
-class-generator -k LlamaStackDistribution --overwrite
+uv run class-generator --update-schema-for LlamaStackDistribution
+uv run class-generator -k LlamaStackDistribution --overwrite
 ```
 
 **Errors:**
@@ -242,7 +242,7 @@ class-generator -k LlamaStackDistribution --overwrite
 Analyze resource coverage by comparing schema-mapped resources against implemented wrapper classes in `ocp_resources/`. Generates a console report showing coverage statistics and missing resources.
 
 ```bash
-class-generator --discover-missing
+uv run class-generator --discover-missing
 ```
 
 ---
@@ -266,10 +266,10 @@ Generate a detailed coverage report showing:
 
 ```bash
 # Console output (default)
-class-generator --coverage-report
+uv run class-generator --coverage-report
 
 # JSON output
-class-generator --coverage-report --json
+uv run class-generator --coverage-report --json
 ```
 
 ---
@@ -301,7 +301,7 @@ The JSON output structure:
 ```
 
 ```bash
-class-generator --coverage-report --json
+uv run class-generator --coverage-report --json
 ```
 
 ---
@@ -319,13 +319,13 @@ Can be combined with `--update-schema` to first refresh the schema, then generat
 
 ```bash
 # Generate missing resources
-class-generator --generate-missing
+uv run class-generator --generate-missing
 
 # Update schema first, then generate missing
-class-generator --update-schema --generate-missing
+uv run class-generator --update-schema --generate-missing
 
 # Dry run to preview
-class-generator --generate-missing --dry-run
+uv run class-generator --generate-missing --dry-run
 ```
 
 ---
@@ -345,16 +345,16 @@ Regeneration runs in parallel (up to 10 workers). User-added code (below `# End 
 
 ```bash
 # Regenerate all resources
-class-generator --regenerate-all
+uv run class-generator --regenerate-all
 
 # With backup
-class-generator --regenerate-all --backup
+uv run class-generator --regenerate-all --backup
 
 # Dry run
-class-generator --regenerate-all --dry-run
+uv run class-generator --regenerate-all --dry-run
 
 # Filter to specific resources
-class-generator --regenerate-all --filter "Pod*"
+uv run class-generator --regenerate-all --filter "Pod*"
 ```
 
 Output summary:
@@ -378,13 +378,13 @@ Filter which resources to regenerate using a glob pattern matched against the re
 
 ```bash
 # Regenerate only Pod-related resources
-class-generator --regenerate-all --filter "Pod*"
+uv run class-generator --regenerate-all --filter "Pod*"
 
 # Regenerate resources ending in "Service"
-class-generator --regenerate-all --filter "*Service"
+uv run class-generator --regenerate-all --filter "*Service"
 
 # Regenerate a specific resource
-class-generator --regenerate-all --filter "VirtualMachine"
+uv run class-generator --regenerate-all --filter "VirtualMachine"
 ```
 
 ---
@@ -411,7 +411,7 @@ Every reported file is generator output, so the printed repair command is the pl
 per-kind form:
 
 ```bash
-class-generator --kind Deployment --overwrite
+uv run class-generator --kind Deployment --overwrite
 ```
 
 Only files whose name class-generator writes are verified (`<kind>.py`, or
@@ -469,7 +469,7 @@ Enable verbose output with debug-level logs. Sets `DEBUG` level on the following
 - `ocp_resources`
 
 ```bash
-class-generator -k Pod -v
+uv run class-generator -k Pod -v
 ```
 
 ---
@@ -733,34 +733,34 @@ See [Schema Validation and Code Generation Architecture](schema-validation-inter
 ### Generate a new resource class
 
 ```bash
-class-generator -k MyCustomResource
+uv run class-generator -k MyCustomResource
 ```
 
 ### Update schema and regenerate all classes
 
 ```bash
-class-generator --update-schema
-class-generator --regenerate-all --backup
+uv run class-generator --update-schema
+uv run class-generator --regenerate-all --backup
 ```
 
 ### Add a new CRD to an older cluster
 
 ```bash
-class-generator --update-schema-for MyNewCRD
-class-generator -k MyNewCRD
+uv run class-generator --update-schema-for MyNewCRD
+uv run class-generator -k MyNewCRD
 ```
 
 ### CI/CD coverage check
 
 ```bash
-class-generator --coverage-report --json > coverage.json
+uv run class-generator --coverage-report --json > coverage.json
 ```
 
 ### Preview changes before writing
 
 ```bash
-class-generator -k Pod --dry-run
-class-generator --regenerate-all --dry-run
+uv run class-generator -k Pod --dry-run
+uv run class-generator --regenerate-all --dry-run
 ```
 
 ---

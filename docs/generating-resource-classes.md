@@ -13,7 +13,7 @@ Scaffold Python wrapper classes for any Kubernetes or OpenShift custom resource 
 Generate a wrapper class for the `Deployment` resource:
 
 ```bash
-class-generator -k Deployment
+uv run class-generator -k Deployment
 ```
 
 This creates a Python file in `ocp_resources/` with a fully typed class you can import and use immediately:
@@ -39,7 +39,7 @@ dep.deploy()
 Pass the CRD's `Kind` (case-sensitive) to `--kind` / `-k`:
 
 ```bash
-class-generator -k StorageCluster
+uv run class-generator -k StorageCluster
 ```
 
 The output file is automatically named using snake_case — `ocp_resources/storage_cluster.py`.
@@ -49,7 +49,7 @@ The output file is automatically named using snake_case — `ocp_resources/stora
 See exactly what would be generated without touching the filesystem:
 
 ```bash
-class-generator -k StorageCluster --dry-run
+uv run class-generator -k StorageCluster --dry-run
 ```
 
 The rendered Python code is printed to the console with syntax highlighting.
@@ -91,7 +91,7 @@ class ConfigMap(NamespacedResource):
 Pass a comma-separated list (no spaces):
 
 ```bash
-class-generator -k Pod,Service,ConfigMap
+uv run class-generator -k Pod,Service,ConfigMap
 ```
 
 Multiple kinds are generated in parallel for speed.
@@ -101,13 +101,13 @@ Multiple kinds are generated in parallel for speed.
 By default, existing files are not overwritten. Pass `--overwrite` to replace them:
 
 ```bash
-class-generator -k Deployment --overwrite
+uv run class-generator -k Deployment --overwrite
 ```
 
 To create a timestamped backup before overwriting:
 
 ```bash
-class-generator -k Deployment --overwrite --backup
+uv run class-generator -k Deployment --overwrite --backup
 ```
 
 Backups are stored in `.backups/backup-YYYYMMDD-HHMMSS/` preserving the original directory structure.
@@ -115,7 +115,7 @@ Backups are stored in `.backups/backup-YYYYMMDD-HHMMSS/` preserving the original
 ### 6. Write to a custom output path
 
 ```bash
-class-generator -k MyCustomResource -o my_package/custom_resource.py
+uv run class-generator -k MyCustomResource -o my_package/custom_resource.py
 ```
 
 ## Handling Duplicate Kinds
@@ -153,7 +153,7 @@ The generator uses a local schema cache to resolve resource definitions. If a CR
 Fetch all schemas from the connected cluster:
 
 ```bash
-class-generator --update-schema
+uv run class-generator --update-schema
 ```
 
 > **Note:** If connected to an older cluster, existing schemas are preserved. Only new or missing resources are added.
@@ -163,13 +163,13 @@ class-generator --update-schema
 Update just one resource without touching the rest:
 
 ```bash
-class-generator --update-schema-for LlamaStackDistribution
+uv run class-generator --update-schema-for LlamaStackDistribution
 ```
 
 Then generate the class:
 
 ```bash
-class-generator -k LlamaStackDistribution --overwrite
+uv run class-generator -k LlamaStackDistribution --overwrite
 ```
 
 > **Warning:** `--update-schema` and `--update-schema-for` are mutually exclusive. Use one or the other.
@@ -182,10 +182,10 @@ with its drift classification, and prints the regenerate command.
 
 ```bash
 # every generated resource
-class-generator --verify-all
+uv run class-generator --verify-all
 
 # only the files this branch changed (compares against the branch's base, merge-base aware)
-class-generator --verify-changed
+uv run class-generator --verify-changed
 
 # what a PR touched, is what CI should check
 tox -e validate-generated
@@ -195,10 +195,10 @@ Narrow the report when you only care about a specific kind of drift:
 
 ```bash
 # only files whose drift is blank lines and/or added parameters, nothing else
-class-generator --verify-all --classification "blank lines,signature code add" --match
+uv run class-generator --verify-all --classification "blank lines,signature code add" --match
 
 # everything that is safe to regenerate - drops caller-breaking drift
-class-generator --verify-all --exclude "breaking change,schema incomplete"
+uv run class-generator --verify-all --exclude "breaking change,schema incomplete"
 ```
 
 `breaking change` covers a removed parameter, a parameter that became required, a parameter
@@ -214,7 +214,7 @@ option and classification.
 Find resources on your cluster that don't have wrapper classes yet:
 
 ```bash
-class-generator --discover-missing
+uv run class-generator --discover-missing
 ```
 
 ### Coverage report
@@ -222,13 +222,13 @@ class-generator --discover-missing
 Get a summary of how many resources have wrapper classes:
 
 ```bash
-class-generator --coverage-report
+uv run class-generator --coverage-report
 ```
 
 Output in JSON for CI/CD pipelines:
 
 ```bash
-class-generator --coverage-report --json
+uv run class-generator --coverage-report --json
 ```
 
 ### Auto-generate all missing resources
@@ -236,7 +236,7 @@ class-generator --coverage-report --json
 Update schemas and generate classes for every resource that's missing:
 
 ```bash
-class-generator --update-schema --generate-missing
+uv run class-generator --update-schema --generate-missing
 ```
 
 > **Tip:** Use `--dry-run` with `--generate-missing` to preview what would be generated without writing any files.
@@ -248,20 +248,20 @@ class-generator --update-schema --generate-missing
 Regenerate all existing generated resource classes to pick up schema changes:
 
 ```bash
-class-generator --regenerate-all
+uv run class-generator --regenerate-all
 ```
 
 With backups:
 
 ```bash
-class-generator --regenerate-all --backup
+uv run class-generator --regenerate-all --backup
 ```
 
 Filter to a subset of resources using glob patterns:
 
 ```bash
-class-generator --regenerate-all --filter "Pod*"
-class-generator --regenerate-all --filter "*Service"
+uv run class-generator --regenerate-all --filter "Pod*"
+uv run class-generator --regenerate-all --filter "*Service"
 ```
 
 ### Adding tests
@@ -269,7 +269,7 @@ class-generator --regenerate-all --filter "*Service"
 Generate test files alongside the resource class:
 
 ```bash
-class-generator -k Pod --add-tests
+uv run class-generator -k Pod --add-tests
 ```
 
 This creates test manifests and runs them automatically with `pytest`. Tests are placed under the test manifests directory and validate that the generated class can be parsed correctly.
@@ -291,7 +291,7 @@ if type class-generator > /dev/null; then eval "$(_CLASS_GENERATOR_COMPLETE=bash
 Enable debug logging to see exactly what the generator is doing:
 
 ```bash
-class-generator -k Deployment -v
+uv run class-generator -k Deployment -v
 ```
 
 ### When a kind is missing from the schema
