@@ -5,7 +5,7 @@ Python wrapper for kubernetes-python-client providing simplified CRUD and resour
 ## Commands
 
 - **Package manager**: `uv` — NEVER use `python` or `pip` directly
-- Build/sync: `uv sync --extra mcp`
+- Build/sync: `uv sync --extra mcp` (or `uv sync --extra all`)
 - Test all: `uv run --extra mcp --group tests pytest`
 - Test specific: `uv run --extra mcp --group tests pytest tests/test_daemonset.py`
 - Lint: `prek run`

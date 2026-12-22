@@ -35,7 +35,7 @@ From source:
 ```bash
 git clone https://github.com/RedHatQE/openshift-python-wrapper.git
 cd openshift-python-wrapper
-uv sync --extra mcp
+uv sync --extra mcp  # or: uv sync --extra all
 ```
 
 To use the wrapper in another project:
@@ -55,6 +55,9 @@ Optional extras:
 ```bash
 # For the MCP server
 uv pip install 'openshift-python-wrapper[mcp]'
+
+# For all optional features (MCP server and class-generator)
+uv pip install 'openshift-python-wrapper[all]'
 ```
 
 ## Fake Kubernetes Client

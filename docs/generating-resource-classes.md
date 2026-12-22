@@ -4,7 +4,7 @@ Scaffold Python wrapper classes for any Kubernetes or OpenShift custom resource 
 
 ## Prerequisites
 
-- A source checkout of **openshift-python-wrapper** synced with `uv sync` (`class-generator` is a contributor tool using the `dev` dependency group; invoke via `uv run class-generator`)
+- A source checkout of **openshift-python-wrapper** synced with `uv sync` (`dev` dependency group; invoke via `uv run class-generator`), or installed from PyPI via `pip install 'openshift-python-wrapper[all]'`
 - `oc` or `kubectl` CLI available on your `PATH`
 - An active connection to a Kubernetes or OpenShift cluster with admin privileges (for `--kind` generation and schema updates)
 
