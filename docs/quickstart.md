@@ -42,12 +42,17 @@ pip install openshift-python-wrapper
 
 ### Optional Extras
 
-Install the optional `mcp` extra when using the MCP server:
+Install optional extras when using the MCP server or the `class-generator` CLI:
 
 ```bash
 # For the MCP server
 pip install 'openshift-python-wrapper[mcp]'
+
+# For all optional features (MCP server and class-generator)
+pip install 'openshift-python-wrapper[all]'
 ```
+
+From a source checkout with `uv`, sync extras with `uv sync --extra mcp` or `uv sync --extra all`.
 
 ## Step 2: Connect to Your Cluster
 

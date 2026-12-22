@@ -1197,6 +1197,14 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
+all = [
+    { name = "authlib" },
+    { name = "cloup" },
+    { name = "fastmcp" },
+    { name = "jinja2" },
+    { name = "pyhelper-utils" },
+    { name = "rich" },
+]
 mcp = [
     { name = "authlib" },
     { name = "fastmcp" },
@@ -1220,18 +1228,24 @@ tests = [
 
 [package.metadata]
 requires-dist = [
+    { name = "authlib", marker = "extra == 'all'", specifier = ">=1.9.0" },
     { name = "authlib", marker = "extra == 'mcp'", specifier = ">=1.9.0" },
+    { name = "cloup", marker = "extra == 'all'", specifier = ">=3.0.5" },
+    { name = "fastmcp", marker = "extra == 'all'", specifier = ">=4.1.0" },
     { name = "fastmcp", marker = "extra == 'mcp'", specifier = ">=4.1.0" },
+    { name = "jinja2", marker = "extra == 'all'", specifier = ">=3.1.4" },
     { name = "jsonschema", specifier = ">=4.20.0" },
     { name = "kubernetes", specifier = ">=31.0.0,<36" },
     { name = "packaging", specifier = ">=24.1" },
+    { name = "pyhelper-utils", marker = "extra == 'all'", specifier = ">=0.0.42" },
     { name = "python-benedict", specifier = ">=0.33.2" },
     { name = "python-simple-logger", specifier = ">=1.0.40" },
     { name = "requests", specifier = ">=2.32.2" },
+    { name = "rich", marker = "extra == 'all'", specifier = ">=13.9.2" },
     { name = "timeout-sampler", specifier = ">=0.0.46" },
     { name = "xmltodict", specifier = ">=0.13.0" },
 ]
-provides-extras = ["mcp"]
+provides-extras = ["mcp", "all"]
 
 [package.metadata.requires-dev]
 dev = [

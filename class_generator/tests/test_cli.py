@@ -306,12 +306,12 @@ class TestCLIFunctionality:
             assert result.exit_code != 0
 
 
-class TestDevDependencyImportGuard:
-    """Test top-level dev dependency import guard in class_generator.cli."""
+class TestClassGeneratorImportGuard:
+    """Test top-level optional/dev dependency import guard in class_generator.cli."""
 
     @pytest.mark.parametrize("missing_pkg", ["cloup", "jinja2", "pyhelper_utils", "rich"])
-    def test_missing_dev_package_raises_install_hint(self, missing_pkg: str) -> None:
-        """Missing any class-generator dev package raises an actionable hint."""
+    def test_missing_class_generator_package_raises_install_hint(self, missing_pkg: str) -> None:
+        """Missing any class-generator dependency raises an actionable hint."""
         real_import = builtins.__import__
 
         def fake_import(name: str, *args: Any, **kwargs: Any) -> Any:
@@ -333,6 +333,8 @@ class TestDevDependencyImportGuard:
                 importlib.import_module("class_generator.cli")
 
         exc = exc_info.value
+        assert "'all' extra" in str(exc)
+        assert "openshift-python-wrapper[all]" in str(exc)
         assert "'dev' dependency group" in str(exc)
         assert "uv run class-generator" in str(exc)
         assert f"No module named '{exc.name}'" in str(exc)
