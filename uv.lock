@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11, <3.15"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'emscripten'",
@@ -781,8 +781,8 @@ name = "httpcore2"
 version = "2.18.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "h11", marker = "python_full_version < '3.12' or sys_platform != 'emscripten'" },
-    { name = "truststore", marker = "python_full_version < '3.12' or sys_platform != 'emscripten'" },
+    { name = "h11" },
+    { name = "truststore" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz", hash = "sha256:a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d", size = 72949, upload-time = "2026-12-23T19:01:52.039Z" }
 wheels = [
@@ -1196,68 +1196,71 @@ name = "openshift-python-wrapper"
 version = "11.0.158"
 source = { editable = "." }
 dependencies = [
-    { name = "authlib" },
-    { name = "cloup" },
-    { name = "colorlog" },
-    { name = "deepdiff" },
-    { name = "dnspython" },
-    { name = "fastmcp" },
-    { name = "jinja2" },
     { name = "jsonschema" },
     { name = "kubernetes" },
     { name = "packaging" },
-    { name = "pyhelper-utils" },
     { name = "python-benedict" },
-    { name = "python-multipart" },
     { name = "python-simple-logger" },
     { name = "requests" },
-    { name = "rich" },
-    { name = "rich-rst" },
     { name = "timeout-sampler" },
     { name = "xmltodict" },
 ]
 
+[package.optional-dependencies]
+mcp = [
+    { name = "authlib" },
+    { name = "dnspython" },
+    { name = "fastmcp" },
+    { name = "python-multipart" },
+    { name = "rich-rst" },
+]
+
 [package.dev-dependencies]
 dev = [
+    { name = "cloup" },
     { name = "ipdb" },
     { name = "ipython" },
+    { name = "jinja2" },
+    { name = "pyhelper-utils" },
+    { name = "rich" },
     { name = "ruff" },
 ]
 tests = [
+    { name = "deepdiff" },
     { name = "pytest" },
     { name = "pytest-cov" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "authlib", specifier = ">=1.9.1" },
-    { name = "cloup", specifier = ">=3.0.5" },
-    { name = "colorlog", specifier = ">=6.8.2" },
-    { name = "deepdiff", specifier = ">=8.0.1" },
-    { name = "dnspython", specifier = ">=2.9.2" },
-    { name = "fastmcp", specifier = ">=4.1.0" },
-    { name = "jinja2", specifier = ">=3.1.4" },
+    { name = "authlib", marker = "extra == 'mcp'", specifier = ">=1.9.1" },
+    { name = "dnspython", marker = "extra == 'mcp'", specifier = ">=2.9.2" },
+    { name = "fastmcp", marker = "extra == 'mcp'", specifier = ">=4.1.0" },
     { name = "jsonschema", specifier = ">=4.20.0" },
     { name = "kubernetes", specifier = ">=31.0.0,<36" },
     { name = "packaging", specifier = ">=24.1" },
-    { name = "pyhelper-utils", specifier = ">=0.0.42" },
     { name = "python-benedict", specifier = ">=0.33.2" },
-    { name = "python-multipart", specifier = ">=0.0.30" },
+    { name = "python-multipart", marker = "extra == 'mcp'", specifier = ">=0.0.30" },
     { name = "python-simple-logger", specifier = ">=1.0.40" },
     { name = "requests", specifier = ">=2.32.2" },
-    { name = "rich", specifier = ">=13.9.2" },
-    { name = "rich-rst", specifier = ">=2.0.0" },
+    { name = "rich-rst", marker = "extra == 'mcp'", specifier = ">=2.0.0" },
     { name = "timeout-sampler", specifier = ">=0.0.46" },
     { name = "xmltodict", specifier = ">=0.13.0" },
 ]
+provides-extras = ["mcp"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "cloup", specifier = ">=3.0.5" },
     { name = "ipdb", specifier = ">=0.13.13" },
     { name = "ipython", specifier = ">=8.12.3" },
+    { name = "jinja2", specifier = ">=3.1.4" },
+    { name = "pyhelper-utils", specifier = ">=0.0.42" },
+    { name = "rich", specifier = ">=13.9.2" },
     { name = "ruff", specifier = ">=0.6.9" },
 ]
 tests = [
+    { name = "deepdiff", specifier = ">=8.0.1" },
     { name = "pytest", specifier = ">=8.3.5" },
     { name = "pytest-cov", specifier = ">=6.1.1" },
 ]
@@ -1330,7 +1333,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "python_full_version < '3.12' or sys_platform != 'emscripten'" },
+    { name = "ptyprocess" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [

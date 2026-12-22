@@ -9,25 +9,36 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, cast
 
-import cloup
-from cloup.constraints import If, IsSet, accept_none, mutually_exclusive, require_one
-from pyhelper_utils.shell import run_command
 from simple_logger.logger import get_logger
 
-from class_generator.constants import TESTS_MANIFESTS_DIR, VERIFY_TEMP_FILE_PREFIX
-from class_generator.core.coverage import analyze_coverage, generate_report
-from class_generator.core.discovery import discover_generated_resources
-from class_generator.core.generator import class_generator, generated_file_name, group_file_suffix
-from class_generator.core.schema import (
-    ClusterVersionError,
-    read_resources_mapping_file,
-    update_kind_schema,
-    update_single_resource_schema,
-)
-from class_generator.exceptions import ResourceNotFoundError
-from class_generator.formatters.file_writer import DRIFT_CATEGORIES, DRIFT_CATEGORY_DESCRIPTIONS
-from class_generator.tests.test_generation import generate_class_generator_tests
-from class_generator.utils import execute_parallel_tasks
+_CLASS_GENERATOR_DEV_PACKAGES = frozenset({"cloup", "jinja2", "pyhelper_utils", "rich"})
+
+try:
+    import cloup
+    from cloup.constraints import If, IsSet, accept_none, mutually_exclusive, require_one
+    from pyhelper_utils.shell import run_command
+
+    from class_generator.constants import TESTS_MANIFESTS_DIR, VERIFY_TEMP_FILE_PREFIX
+    from class_generator.core.coverage import analyze_coverage, generate_report
+    from class_generator.core.discovery import discover_generated_resources
+    from class_generator.core.generator import class_generator, generated_file_name, group_file_suffix
+    from class_generator.core.schema import (
+        ClusterVersionError,
+        read_resources_mapping_file,
+        update_kind_schema,
+        update_single_resource_schema,
+    )
+    from class_generator.exceptions import ResourceNotFoundError
+    from class_generator.formatters.file_writer import DRIFT_CATEGORIES, DRIFT_CATEGORY_DESCRIPTIONS
+    from class_generator.tests.test_generation import generate_class_generator_tests
+    from class_generator.utils import execute_parallel_tasks
+except ModuleNotFoundError as exc:
+    if (exc.name or "").split(".")[0] in _CLASS_GENERATOR_DEV_PACKAGES:
+        raise ModuleNotFoundError(
+            f"class-generator requires the 'dev' dependency group: run from a repository checkout via 'uv sync' and 'uv run class-generator' ({exc}).",
+            name=exc.name,
+        ) from exc
+    raise
 
 LOGGER = get_logger(name=__name__)
 

@@ -40,6 +40,15 @@ pip install openshift-python-wrapper
 > pip install openshift-python-wrapper
 > ```
 
+### Optional Extras
+
+Install the optional `mcp` extra when using the MCP server:
+
+```bash
+# For the MCP server
+pip install 'openshift-python-wrapper[mcp]'
+```
+
 ## Step 2: Connect to Your Cluster
 
 The `get_client()` function returns a dynamic client connected to your cluster. By default it reads your kubeconfig from the `KUBECONFIG` environment variable or `~/.kube/config`:

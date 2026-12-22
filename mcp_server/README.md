@@ -14,10 +14,10 @@ An MCP (Model Context Protocol) server that provides powerful tools to interact 
 
 ```bash
 # Install with uv (recommended)
-uv tool install openshift-python-wrapper
+uv tool install 'openshift-python-wrapper[mcp]'
 
 # Or install with pip
-pip install openshift-python-wrapper
+pip install 'openshift-python-wrapper[mcp]'
 ```
 
 ### Running the Server
@@ -37,7 +37,7 @@ git clone https://github.com/RedHatQE/openshift-python-wrapper.git
 cd openshift-python-wrapper
 
 # Or run directly
-uv run mcp_server/server.py
+uv run --extra mcp mcp_server/server.py
 ```
 
 ## 📋 Available Tools
