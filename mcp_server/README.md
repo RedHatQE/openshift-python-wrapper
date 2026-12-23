@@ -16,12 +16,14 @@ An MCP (Model Context Protocol) server that provides powerful tools to interact 
 # Install with uv (recommended)
 uv tool install 'openshift-python-wrapper[mcp]'
 
-# Or, to also install the class-generator dependencies (class-generator runs from a repository checkout)
+# Or install all optional Python dependencies (including MCP and class-generator libraries)
 uv tool install 'openshift-python-wrapper[all]'
 
 # Or install with pip
 pip install 'openshift-python-wrapper[mcp]'
 ```
+
+> **Note:** To run `class-generator` to generate or format resource classes, use the source-checkout workflow (`uv sync` + `uv run class-generator ...`), because generation and formatting rely on the repository's templates and `.pre-commit-config.yaml`.
 
 ### Running the Server
 

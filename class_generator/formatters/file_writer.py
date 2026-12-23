@@ -17,17 +17,8 @@ from class_generator.constants import VERIFY_TEMP_FILE_PREFIX
 
 LOGGER = get_logger(name=__name__)
 
-# Fallback package location (real project root when running from an editable checkout)
+# Project root directory (contains pyproject.toml and .pre-commit-config.yaml)
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-
-
-def _get_project_root() -> Path:
-    """Prefer a cwd checkout with `.pre-commit-config.yaml` over the installed package location so `uv tool install 'openshift-python-wrapper[all]'` uses the checkout's pre-commit config and writable `.pi/tmp`."""
-    cwd = Path.cwd()
-    if (cwd / ".pre-commit-config.yaml").is_file():
-        return cwd
-    return _PROJECT_ROOT
-
 
 # prek hooks are not safe under concurrent invocation (mypy cache, git stash
 # contention), and file writes must not land inside a prek run's stash window;
@@ -52,7 +43,7 @@ def _run_prek(command: list[str], locked: bool = True) -> tuple[bool, str, str]:
     lock_context = _PREK_LOCK if locked else contextlib.nullcontext()
     run_kwargs: dict[str, Any] = {}
     if not locked:
-        per_run_scratch = _get_project_root() / ".pi" / "tmp" / f"prek-{os.getpid()}-{threading.get_ident()}"
+        per_run_scratch = _PROJECT_ROOT / ".pi" / "tmp" / f"prek-{os.getpid()}-{threading.get_ident()}"
         run_kwargs["env"] = {**os.environ, "MYPY_CACHE_DIR": str(per_run_scratch / "mypy")}
     with lock_context:
         rc, stdout, stderr = run_command(
@@ -81,7 +72,7 @@ def _format_file(filepath: str, locked: bool = True) -> None:
             writes tracked files during verification, so they run lock-free and
             prek invocations proceed in parallel.
     """
-    pre_commit_config = str(_get_project_root() / ".pre-commit-config.yaml")
+    pre_commit_config = str(_PROJECT_ROOT / ".pre-commit-config.yaml")
     command = ["uvx", "prek", "-c", pre_commit_config, "run", "--files", filepath]
     try:
         rc, stdout, stderr = _run_prek(command=command, locked=locked)

@@ -9,18 +9,11 @@ import pytest
 from click.testing import CliRunner
 
 import class_generator.cli
-import class_generator.formatters.file_writer
 from class_generator.cli import main
 from class_generator.constants import VERIFY_TEMP_FILE_PREFIX
 from class_generator.core.generator import class_generator as generate_resource_class
 from class_generator.core.generator import generate_resource_file_from_dict
-from class_generator.formatters.file_writer import (
-    _format_file,
-    _get_project_root,
-    _run_prek,
-    classify_drift,
-    verify_rendered,
-)
+from class_generator.formatters.file_writer import _format_file, classify_drift, verify_rendered
 
 
 class TestVerifyRendered:
@@ -964,58 +957,3 @@ class TestRenameAndDeletionHandling:
 
         assert deleted == []
         assert changed == []
-
-
-class TestGetProjectRoot:
-    """Resolve project root from cwd checkout before falling back to package location."""
-
-    def test_uses_cwd_when_pre_commit_config_present(self, monkeypatch, tmp_path):
-        checkout = tmp_path / "checkout"
-        checkout.mkdir()
-        config_file = checkout / ".pre-commit-config.yaml"
-        config_file.write_text("repos: []\n", encoding="utf-8")
-
-        site_packages = tmp_path / "site-packages"
-        monkeypatch.setattr(class_generator.formatters.file_writer, "_PROJECT_ROOT", site_packages)
-        monkeypatch.chdir(checkout)
-
-        assert _get_project_root() == checkout
-
-        mock_run_prek = MagicMock(return_value=(True, "", ""))
-        monkeypatch.setattr(class_generator.formatters.file_writer, "_run_prek", mock_run_prek)
-
-        target = checkout / "resource.py"
-        _format_file(filepath=str(target))
-
-        mock_run_prek.assert_called_once_with(
-            command=["uvx", "prek", "-c", str(config_file), "run", "--files", str(target)],
-            locked=True,
-        )
-
-    def test_falls_back_to_project_root_when_no_pre_commit_config(self, monkeypatch, tmp_path):
-        empty_cwd = tmp_path / "empty"
-        empty_cwd.mkdir()
-        fallback_root = tmp_path / "fallback"
-        monkeypatch.setattr(class_generator.formatters.file_writer, "_PROJECT_ROOT", fallback_root)
-        monkeypatch.chdir(empty_cwd)
-
-        assert _get_project_root() == fallback_root
-
-    def test_run_prek_unlocked_uses_cwd_mypy_cache_dir(self, monkeypatch, tmp_path):
-        checkout = tmp_path / "checkout"
-        checkout.mkdir()
-        (checkout / ".pre-commit-config.yaml").write_text("repos: []\n", encoding="utf-8")
-
-        site_packages = tmp_path / "site-packages"
-        monkeypatch.setattr(class_generator.formatters.file_writer, "_PROJECT_ROOT", site_packages)
-        monkeypatch.chdir(checkout)
-
-        mock_run_command = MagicMock(return_value=(True, "", ""))
-        monkeypatch.setattr(class_generator.formatters.file_writer, "run_command", mock_run_command)
-
-        assert _run_prek(command=["uvx", "prek"], locked=False) == (True, "", "")
-
-        mock_run_command.assert_called_once()
-        mypy_cache_dir = Path(mock_run_command.call_args.kwargs["env"]["MYPY_CACHE_DIR"])
-        assert mypy_cache_dir.is_relative_to(checkout / ".pi" / "tmp")
-        assert not mypy_cache_dir.is_relative_to(site_packages)

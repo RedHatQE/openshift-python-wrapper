@@ -11,7 +11,7 @@ The output will be:
 
 ## Installation
 
-From a source checkout (recommended for contributors — dependencies are in the `dev` dependency group):
+Run `class-generator` from a source checkout (its dependencies are in the `dev` dependency group):
 
 Install [uv](https://github.com/astral-sh/uv), clone the repository, and sync dependencies:
 
@@ -23,7 +23,7 @@ uv sync
 
 Run it with `uv run class-generator ...` (or activate `.venv` to invoke `class-generator` directly).
 
-Alternatively, `uv tool install 'openshift-python-wrapper[all]'` (or `pip install 'openshift-python-wrapper[all]'`) installs the Python dependencies for `class-generator` — but the command must still run from a repository checkout, because its template (`class_generator/manifests/class_generator_template.j2`) and output paths are resolved relative to the checkout's working directory.
+> **Note:** `uv pip install 'openshift-python-wrapper[all]'`, `uv tool install 'openshift-python-wrapper[all]'`, and `uv sync --extra all` install all optional Python dependencies (including MCP and `class-generator` libraries), but a PyPI- or `uv tool`-installed `class-generator` binary cannot run generation or formatting. To generate or format resource classes, use the source-checkout workflow (`uv sync` + `uv run class-generator ...`), because generation and formatting rely on the repository's templates (`class_generator/manifests/class_generator_template.j2`) and `.pre-commit-config.yaml`.
 
 For shell completion Add this to ~/.bashrc or ~/.zshrc:
 
