@@ -23,11 +23,7 @@ uv sync
 
 Run it with `uv run class-generator ...` (or activate `.venv` to invoke `class-generator` directly).
 
-Or install from PyPI with the `all` extra:
-
-```bash
-pip install 'openshift-python-wrapper[all]'
-```
+Alternatively, `uv tool install 'openshift-python-wrapper[all]'` (or `pip install 'openshift-python-wrapper[all]'`) installs the Python dependencies for `class-generator` — but the command must still run from a repository checkout, because its template (`class_generator/manifests/class_generator_template.j2`) and output paths are resolved relative to the checkout's working directory.
 
 For shell completion Add this to ~/.bashrc or ~/.zshrc:
 

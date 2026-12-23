@@ -50,7 +50,12 @@ pip install 'openshift-python-wrapper[mcp]'
 
 # For all optional features (MCP server and class-generator)
 pip install 'openshift-python-wrapper[all]'
+
+# Or install the CLI tools with uv (class-generator still runs from a repository checkout)
+uv tool install 'openshift-python-wrapper[all]'
 ```
+
+> **Note:** The `all` extra supplies the Python dependencies for `class-generator`, but the command itself must run from a repository checkout. See [Generating New Resource Classes](generating-resource-classes.html) for details.
 
 From a source checkout with `uv`, sync extras with `uv sync --extra mcp` or `uv sync --extra all`.
 

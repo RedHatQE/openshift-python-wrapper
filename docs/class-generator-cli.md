@@ -1,21 +1,21 @@
 # class-generator CLI Reference
 
-The `class-generator` command generates Python wrapper classes for Kubernetes and OpenShift resources. It is defined as a console script entry point in `openshift-python-wrapper` and can be run from a source checkout (`dev` dependency group) or installed from PyPI with the `all` extra.
+The `class-generator` command generates Python wrapper classes for Kubernetes and OpenShift resources. It is defined as a console script entry point in `openshift-python-wrapper`:
 
 ```toml
 class-generator = "class_generator.cli:main"
 ```
 
+`class-generator` is a contributor tool and must run from a repository checkout: its template (`class_generator/manifests/class_generator_template.j2`) and default output paths are resolved relative to the checkout's working directory. The primary workflow is a source checkout synced with `uv sync` (`dev` dependency group):
+
 ```bash
-# From a source checkout (contributors)
 git clone https://github.com/RedHatQE/openshift-python-wrapper.git
 cd openshift-python-wrapper
 uv sync
 uv run class-generator --help
-
-# Or from PyPI
-pip install 'openshift-python-wrapper[all]'
 ```
+
+Installing the `all` extra — `uv tool install 'openshift-python-wrapper[all]'` or `pip install 'openshift-python-wrapper[all]'` — supplies the Python dependencies for the `class-generator` command, but it does not enable standalone generation: the command still has to run from a repository checkout.
 
 > **Tip:** Enable shell completion by adding to `~/.bashrc` or `~/.zshrc`:
 > ```bash
