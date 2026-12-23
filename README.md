@@ -56,13 +56,14 @@ Optional extras:
 # For the MCP server
 uv pip install 'openshift-python-wrapper[mcp]'
 
-# For all optional features (MCP server and class-generator)
+# For all optional Python dependencies (MCP server and class-generator libraries)
 uv pip install 'openshift-python-wrapper[all]'
 
-# Or install the CLI tools (openshift-mcp-server, class-generator) with uv
-# (class-generator still runs from a repository checkout)
+# Or install with uv tool (for openshift-mcp-server with all optional Python dependencies)
 uv tool install 'openshift-python-wrapper[all]'
 ```
+
+> **Note:** To run `class-generator` to generate or format resource classes, use the source-checkout workflow (`uv sync` + `uv run class-generator ...`), because generation and formatting rely on the repository's templates and `.pre-commit-config.yaml`.
 
 ## Fake Kubernetes Client
 

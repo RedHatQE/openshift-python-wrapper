@@ -6,7 +6,7 @@ The `class-generator` command generates Python wrapper classes for Kubernetes an
 class-generator = "class_generator.cli:main"
 ```
 
-`class-generator` is a contributor tool and must run from a repository checkout: its template (`class_generator/manifests/class_generator_template.j2`) and default output paths are resolved relative to the checkout's working directory. The primary workflow is a source checkout synced with `uv sync` (`dev` dependency group):
+`class-generator` is a contributor tool that runs from a source checkout synced with `uv sync` (`dev` dependency group), because generation and formatting rely on the repository's templates (`class_generator/manifests/class_generator_template.j2`), default output paths, and `.pre-commit-config.yaml`:
 
 ```bash
 git clone https://github.com/RedHatQE/openshift-python-wrapper.git
@@ -15,7 +15,7 @@ uv sync
 uv run class-generator --help
 ```
 
-Installing the `all` extra — `uv tool install 'openshift-python-wrapper[all]'` or `pip install 'openshift-python-wrapper[all]'` — supplies the Python dependencies for the `class-generator` command, but it does not enable standalone generation: the command still has to run from a repository checkout.
+> **Note:** `uv pip install 'openshift-python-wrapper[all]'`, `uv tool install 'openshift-python-wrapper[all]'`, and `uv sync --extra all` install all optional Python dependencies (including MCP and `class-generator` libraries), but a PyPI- or `uv tool`-installed `class-generator` binary cannot run generation or formatting because it does not have the repository's templates and `.pre-commit-config.yaml`. Always use the source-checkout workflow (`uv sync` + `uv run class-generator ...`) to generate or format resource classes.
 
 > **Tip:** Enable shell completion by adding to `~/.bashrc` or `~/.zshrc`:
 > ```bash
