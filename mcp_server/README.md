@@ -16,6 +16,9 @@ An MCP (Model Context Protocol) server that provides powerful tools to interact 
 # Install with uv (recommended)
 uv tool install 'openshift-python-wrapper[mcp]'
 
+# Or, to also install the class-generator dependencies (class-generator runs from a repository checkout)
+uv tool install 'openshift-python-wrapper[all]'
+
 # Or install with pip
 pip install 'openshift-python-wrapper[mcp]'
 ```

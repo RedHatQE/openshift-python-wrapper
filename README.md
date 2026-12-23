@@ -58,6 +58,10 @@ uv pip install 'openshift-python-wrapper[mcp]'
 
 # For all optional features (MCP server and class-generator)
 uv pip install 'openshift-python-wrapper[all]'
+
+# Or install the CLI tools (openshift-mcp-server, class-generator) with uv
+# (class-generator still runs from a repository checkout)
+uv tool install 'openshift-python-wrapper[all]'
 ```
 
 ## Fake Kubernetes Client
