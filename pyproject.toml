@@ -100,23 +100,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Keep in sync with [project.optional-dependencies].all
 mcp = [
   "authlib>=1.9.1",
   "dnspython>=2.9.2",
   "fastmcp>=4.1.0",
   "python-multipart>=0.0.30",
-  "rich-rst>=2.0.0",
-]
-all = [
-  "authlib>=1.9.1",
-  "cloup>=3.0.5",
-  "dnspython>=2.9.2",
-  "fastmcp>=4.1.0",
-  "jinja2>=3.1.4",
-  "pyhelper-utils>=0.0.42",
-  "python-multipart>=0.0.30",
-  "rich>=13.9.2",
   "rich-rst>=2.0.0",
 ]
 
@@ -156,7 +144,6 @@ dev = [
   "ipdb>=0.13.13",
   "ipython>=8.12.3",
   "ruff>=0.6.9",
-  # Keep in sync with [project.optional-dependencies].all
   "cloup>=3.0.5",
   "jinja2>=3.1.4",
   "pyhelper-utils>=0.0.42",

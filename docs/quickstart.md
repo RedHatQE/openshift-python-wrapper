@@ -42,22 +42,21 @@ pip install openshift-python-wrapper
 
 ### Optional Extras
 
-Install optional extras for the MCP server or all optional Python dependencies (including MCP and `class-generator` libraries):
+Install optional extras for the MCP server (uv standard: `uv sync --all-extras`):
 
 ```bash
 # For the MCP server
 pip install 'openshift-python-wrapper[mcp]'
 
 # For all optional Python dependencies (MCP server and class-generator libraries)
-pip install 'openshift-python-wrapper[all]'
 
 # Or install with uv tool (for openshift-mcp-server with all optional Python dependencies)
-uv tool install 'openshift-python-wrapper[all]'
+# uv tool: `uv tool install 'openshift-python-wrapper[mcp]'` for MCP; class-generator runs from checkout
 ```
 
-> **Note:** The `all` extra installs all optional Python dependencies (including MCP and `class-generator` libraries), but a PyPI- or `uv tool`-installed `class-generator` binary cannot run generation or formatting. To generate or format resource classes with `class-generator`, use the source-checkout workflow (`uv sync` + `uv run class-generator ...`), because generation and formatting rely on the repository's templates and `.pre-commit-config.yaml`. See [Generating New Resource Classes](generating-resource-classes.html) for details.
+> **Note:** A PyPI- or `uv tool`-installed `class-generator` binary cannot run generation or formatting. To generate or format resource classes with `class-generator`, use the source-checkout workflow (`uv sync --all-extras --all-groups` + `uv run class-generator ...`), because generation and formatting rely on the repository's templates and `.pre-commit-config.yaml`. See [Generating New Resource Classes](generating-resource-classes.html) for details.
 
-From a source checkout with `uv`, sync extras with `uv sync --extra mcp` or `uv sync --extra all`.
+From a source checkout with `uv`, sync extras with `uv sync --extra mcp` or `uv sync --all-extras --all-groups`.
 
 ## Step 2: Connect to Your Cluster
 

@@ -1207,17 +1207,6 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
-all = [
-    { name = "authlib" },
-    { name = "cloup" },
-    { name = "dnspython" },
-    { name = "fastmcp" },
-    { name = "jinja2" },
-    { name = "pyhelper-utils" },
-    { name = "python-multipart" },
-    { name = "rich" },
-    { name = "rich-rst" },
-]
 mcp = [
     { name = "authlib" },
     { name = "dnspython" },
@@ -1244,30 +1233,21 @@ tests = [
 
 [package.metadata]
 requires-dist = [
-    { name = "authlib", marker = "extra == 'all'", specifier = ">=1.9.1" },
     { name = "authlib", marker = "extra == 'mcp'", specifier = ">=1.9.1" },
-    { name = "cloup", marker = "extra == 'all'", specifier = ">=3.0.5" },
-    { name = "dnspython", marker = "extra == 'all'", specifier = ">=2.9.2" },
     { name = "dnspython", marker = "extra == 'mcp'", specifier = ">=2.9.2" },
-    { name = "fastmcp", marker = "extra == 'all'", specifier = ">=4.1.0" },
     { name = "fastmcp", marker = "extra == 'mcp'", specifier = ">=4.1.0" },
-    { name = "jinja2", marker = "extra == 'all'", specifier = ">=3.1.4" },
     { name = "jsonschema", specifier = ">=4.20.0" },
     { name = "kubernetes", specifier = ">=31.0.0,<36" },
     { name = "packaging", specifier = ">=24.1" },
-    { name = "pyhelper-utils", marker = "extra == 'all'", specifier = ">=0.0.42" },
     { name = "python-benedict", specifier = ">=0.33.2" },
-    { name = "python-multipart", marker = "extra == 'all'", specifier = ">=0.0.30" },
     { name = "python-multipart", marker = "extra == 'mcp'", specifier = ">=0.0.30" },
     { name = "python-simple-logger", specifier = ">=1.0.40" },
     { name = "requests", specifier = ">=2.32.2" },
-    { name = "rich", marker = "extra == 'all'", specifier = ">=13.9.2" },
-    { name = "rich-rst", marker = "extra == 'all'", specifier = ">=2.0.0" },
     { name = "rich-rst", marker = "extra == 'mcp'", specifier = ">=2.0.0" },
     { name = "timeout-sampler", specifier = ">=0.0.46" },
     { name = "xmltodict", specifier = ">=0.13.0" },
 ]
-provides-extras = ["mcp", "all"]
+provides-extras = ["mcp"]
 
 [package.metadata.requires-dev]
 dev = [

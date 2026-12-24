@@ -333,9 +333,8 @@ class TestClassGeneratorImportGuard:
                 importlib.import_module("class_generator.cli")
 
         exc = exc_info.value
-        assert "'all' extra" in str(exc)
-        assert "openshift-python-wrapper[all]" in str(exc)
-        assert "'dev' dependency group" in str(exc)
+        assert "dev dependencies" in str(exc)
+        assert "uv sync --all-extras" in str(exc)
         assert "uv run class-generator" in str(exc)
         assert f"No module named '{exc.name}'" in str(exc)
         assert (exc.name or "").split(".")[0] == missing_pkg

@@ -35,7 +35,7 @@ try:
 except ModuleNotFoundError as exc:
     if (exc.name or "").split(".")[0] in _CLASS_GENERATOR_DEV_PACKAGES:
         raise ModuleNotFoundError(
-            f"class-generator requires the 'all' extra (install 'openshift-python-wrapper[all]') or the 'dev' dependency group (run from a repository checkout with 'uv sync' and 'uv run class-generator') ({exc}).",
+            f"class-generator requires dev dependencies (run from a repository checkout with 'uv sync' and 'uv run class-generator'; or install all optional dependencies with 'uv sync --all-extras') ({exc}).",
             name=exc.name,
         ) from exc
     raise

@@ -15,7 +15,7 @@ uv sync
 uv run class-generator --help
 ```
 
-> **Note:** `uv pip install 'openshift-python-wrapper[all]'`, `uv tool install 'openshift-python-wrapper[all]'`, and `uv sync --extra all` install all optional Python dependencies (including MCP and `class-generator` libraries), but a PyPI- or `uv tool`-installed `class-generator` binary cannot run generation or formatting because it does not have the repository's templates and `.pre-commit-config.yaml`. Always use the source-checkout workflow (`uv sync` + `uv run class-generator ...`) to generate or format resource classes.
+> **Note:** A PyPI- or `uv tool`-installed `class-generator` binary cannot run generation or formatting because it does not have the repository's templates and `.pre-commit-config.yaml`. Always use the source-checkout workflow (`uv sync --all-extras --all-groups` + `uv run class-generator ...`) to generate or format resource classes.
 
 > **Tip:** Enable shell completion by adding to `~/.bashrc` or `~/.zshrc`:
 > ```bash

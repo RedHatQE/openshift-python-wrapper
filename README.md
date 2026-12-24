@@ -35,7 +35,7 @@ From source:
 ```bash
 git clone https://github.com/RedHatQE/openshift-python-wrapper.git
 cd openshift-python-wrapper
-uv sync --extra mcp  # or: uv sync --extra all
+uv sync --extra mcp  # or: uv sync --all-extras --all-groups
 ```
 
 To use the wrapper in another project:
@@ -56,11 +56,7 @@ Optional extras:
 # For the MCP server
 uv pip install 'openshift-python-wrapper[mcp]'
 
-# For all optional Python dependencies (MCP server and class-generator libraries)
-uv pip install 'openshift-python-wrapper[all]'
-
-# Or install with uv tool (for openshift-mcp-server with all optional Python dependencies)
-uv tool install 'openshift-python-wrapper[all]'
+# For MCP server (uv standard: `uv sync --all-extras --all-groups` for all)
 ```
 
 > **Note:** To run `class-generator` to generate or format resource classes, use the source-checkout workflow (`uv sync` + `uv run class-generator ...`), because generation and formatting rely on the repository's templates and `.pre-commit-config.yaml`.
