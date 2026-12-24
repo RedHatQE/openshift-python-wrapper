@@ -3,6 +3,12 @@
 Comprehensive tests for the OpenShift Python Wrapper MCP Server
 """
 
+import builtins
+import importlib
+import sys
+from typing import Any
+from unittest.mock import patch
+
 import pytest
 
 import mcp_server.server
@@ -358,3 +364,47 @@ class TestGetResourceTypes:
         assert isinstance(result["resource_types"], list)
         assert result["total_count"] > 0
         assert "categories" in result
+
+
+class TestOptionalExtraImportGuard:
+    """Test top-level optional extra import guard in mcp_server.server."""
+
+    def test_missing_fastmcp_raises_install_hint(self) -> None:
+        """Missing fastmcp raises ModuleNotFoundError with mcp extra install hint."""
+        real_import = builtins.__import__
+
+        def fake_import(name: str, *args: Any, **kwargs: Any) -> Any:
+            if name == "fastmcp" or name.startswith("fastmcp."):
+                raise ModuleNotFoundError(f"No module named '{name}'", name=name)
+            return real_import(name, *args, **kwargs)
+
+        with patch.dict(sys.modules), patch("builtins.__import__", side_effect=fake_import):
+            for mod_name in list(sys.modules):
+                if mod_name == "mcp_server.server" or mod_name == "fastmcp" or mod_name.startswith("fastmcp."):
+                    sys.modules.pop(mod_name, None)
+
+            with pytest.raises(ModuleNotFoundError) as exc_info:
+                importlib.import_module("mcp_server.server")
+
+        exc = exc_info.value
+        assert "openshift-python-wrapper[mcp]" in str(exc)
+        assert "No module named 'fastmcp'" in str(exc)
+        assert exc.name == "fastmcp"
+        assert isinstance(exc.__cause__, ModuleNotFoundError)
+
+    def test_unrelated_module_not_found_propagates_unchanged(self) -> None:
+        """Unrelated ModuleNotFoundError from fastmcp import propagates unchanged."""
+        real_import = builtins.__import__
+        original_exc = ModuleNotFoundError("No module named 'some_unrelated_pkg'", name="some_unrelated_pkg")
+
+        def fake_import(name: str, *args: Any, **kwargs: Any) -> Any:
+            if name == "fastmcp":
+                raise original_exc
+            return real_import(name, *args, **kwargs)
+
+        with patch.dict(sys.modules), patch("builtins.__import__", side_effect=fake_import):
+            sys.modules.pop("mcp_server.server", None)
+            with pytest.raises(ModuleNotFoundError) as exc_info:
+                importlib.import_module("mcp_server.server")
+
+        assert exc_info.value is original_exc
