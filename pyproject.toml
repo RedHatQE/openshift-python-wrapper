@@ -100,18 +100,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Keep in sync with [project.optional-dependencies].all
 mcp = [
   "authlib>=1.9.0",
   "fastmcp>=4.1.0",
-]
-all = [
-  "authlib>=1.9.0",
-  "cloup>=3.0.5",
-  "fastmcp>=4.1.0",
-  "jinja2>=3.1.4",
-  "pyhelper-utils>=0.0.42",
-  "rich>=13.9.2",
 ]
 
 [[project.authors]]
@@ -150,7 +141,6 @@ dev = [
   "ipdb>=0.13.13",
   "ipython>=8.12.3",
   "ruff>=0.6.9",
-  # Keep in sync with [project.optional-dependencies].all
   "cloup>=3.0.5",
   "jinja2>=3.1.4",
   "pyhelper-utils>=0.0.42",
