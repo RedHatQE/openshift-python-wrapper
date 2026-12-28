@@ -106,8 +106,11 @@ dependencies = [
   "xmltodict>=0.13.0",
   "fastmcp>=2.10.4",
   "httpx2>=2.18.0",
-  "authlib>=1.9.0",
+  "authlib>=1.9.1",
   "anyio>=4.14.2",
+  "dnspython>=2.9.2",
+  "python-multipart>=0.0.30",
+  "rich-rst>=2.0.0",
 ]
 
 [[project.authors]]
