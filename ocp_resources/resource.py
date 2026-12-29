@@ -676,19 +676,29 @@ class Resource:
                 self.logger.error(f"Status of {self.kind} {self.name} is {current_status}")
             raise
 
-    def create(self, wait=False):
+    def create(
+        self,
+        wait=False,
+        exceptions_dict=None,
+    ):
         """
         Create resource.
 
         Args:
             wait (bool) : True to wait for resource status.
+            exceptions_dict (dict): Dictionary of exceptions to retry on.
 
         Returns:
-            bool: True if create succeeded, False otherwise.
+            ResourceInstance | None: Created resource instance or None if create failed.
 
         Raises:
             ValueMismatch: When body value doesn't match class value
         """
+        if exceptions_dict is None:
+            exceptions_dict = {}
+            exceptions_dict.update(DEFAULT_CLUSTER_RETRY_EXCEPTIONS)
+            exceptions_dict.update(PROTOCOL_ERROR_EXCEPTION_DICT)
+
         if not self.res:
             self.to_dict()
 
@@ -696,7 +706,13 @@ class Resource:
         self.logger.info(f"Create {self.kind} {self.name}")
         self.logger.info(f"Posting {hashed_res}")
         self.logger.debug(f"\n{yaml.dump(hashed_res)}")
-        resource_ = self.api.create(body=self.res, namespace=self.namespace, dry_run=self.dry_run)
+        resource_ = Resource.retry_cluster_exceptions(
+            func=self.api.create,
+            exceptions_dict=exceptions_dict,
+            body=self.res,
+            namespace=self.namespace,
+            dry_run=self.dry_run,
+        )
         with contextlib.suppress(TimeoutExpiredError):
             # some resources do not support get() (no instance) or the client do not have permissions
             self.initial_resource_version = self.instance.metadata.resourceVersion
