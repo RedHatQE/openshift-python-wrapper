@@ -134,6 +134,7 @@ package-lock.json
 .agent-os/
 .cursorrules
 .claude/
+.trail/
 
 # VS Code settings
 .vscode/
