@@ -3,8 +3,8 @@ revision = 5
 requires-python = ">=3.11, <3.15"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten'",
     "python_full_version < '3.12'",
 ]
@@ -1200,6 +1200,7 @@ dependencies = [
     { name = "cloup" },
     { name = "colorlog" },
     { name = "deepdiff" },
+    { name = "dnspython" },
     { name = "fastmcp" },
     { name = "jinja2" },
     { name = "jsonschema" },
@@ -1207,9 +1208,11 @@ dependencies = [
     { name = "packaging" },
     { name = "pyhelper-utils" },
     { name = "python-benedict" },
+    { name = "python-multipart" },
     { name = "python-simple-logger" },
     { name = "requests" },
     { name = "rich" },
+    { name = "rich-rst" },
     { name = "timeout-sampler" },
     { name = "xmltodict" },
 ]
@@ -1227,10 +1230,11 @@ tests = [
 
 [package.metadata]
 requires-dist = [
-    { name = "authlib", specifier = ">=1.9.0" },
+    { name = "authlib", specifier = ">=1.9.1" },
     { name = "cloup", specifier = ">=3.0.5" },
     { name = "colorlog", specifier = ">=6.8.2" },
     { name = "deepdiff", specifier = ">=8.0.1" },
+    { name = "dnspython", specifier = ">=2.9.2" },
     { name = "fastmcp", specifier = ">=4.1.0" },
     { name = "jinja2", specifier = ">=3.1.4" },
     { name = "jsonschema", specifier = ">=4.20.0" },
@@ -1238,9 +1242,11 @@ requires-dist = [
     { name = "packaging", specifier = ">=24.1" },
     { name = "pyhelper-utils", specifier = ">=0.0.42" },
     { name = "python-benedict", specifier = ">=0.33.2" },
+    { name = "python-multipart", specifier = ">=0.0.30" },
     { name = "python-simple-logger", specifier = ">=1.0.40" },
     { name = "requests", specifier = ">=2.32.2" },
     { name = "rich", specifier = ">=13.9.2" },
+    { name = "rich-rst", specifier = ">=2.0.0" },
     { name = "timeout-sampler", specifier = ">=0.0.46" },
     { name = "xmltodict", specifier = ">=0.13.0" },
 ]
@@ -2022,8 +2028,8 @@ version = "2026.12.2"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/df/04/a77c9b884034402146cfca306ee4d350f2d42551f21a4b8a31a51755f740/rpds_py-2026.12.2.tar.gz", hash = "sha256:25ef24f80492d603a231817ccbbb31c89807cc871b4cc092f326eb16d2682f81", size = 75924, upload-time = "2026-12-24T20:38:42.023Z" }
