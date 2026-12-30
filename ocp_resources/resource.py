@@ -788,7 +788,7 @@ class Resource:
         self.logger.info(f"Create {self.kind} {self.name}")
         self.logger.info(f"Posting {hashed_res}")
         self.logger.debug(f"\n{yaml.dump(hashed_res)}")
-        resource_kwargs: dict[str, Any] = {"body": self.res, "namespace": self.namespace}
+        resource_kwargs = {"body": self.res, "namespace": self.namespace}
         if self.dry_run:
             resource_kwargs["dry_run"] = "All"
         resource_ = Resource.retry_cluster_exceptions(
