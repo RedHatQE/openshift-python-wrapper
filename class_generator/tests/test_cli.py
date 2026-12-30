@@ -1,8 +1,13 @@
 """Tests for existing CLI functionality to ensure refactoring doesn't break anything."""
 
+import builtins
+import importlib
 import json
+import sys
+from typing import Any
 from unittest.mock import patch
 
+import pytest
 from click.testing import CliRunner
 
 from class_generator.cli import main
@@ -299,3 +304,55 @@ class TestCLIFunctionality:
 
             # Should exit with error
             assert result.exit_code != 0
+
+
+class TestClassGeneratorImportGuard:
+    """Test top-level optional/dev dependency import guard in class_generator.cli."""
+
+    @pytest.mark.parametrize("missing_pkg", ["cloup", "jinja2", "pyhelper_utils", "rich"])
+    def test_missing_class_generator_package_raises_install_hint(self, missing_pkg: str) -> None:
+        """Missing any class-generator dependency raises an actionable hint."""
+        real_import = builtins.__import__
+
+        def fake_import(name: str, *args: Any, **kwargs: Any) -> Any:
+            if name == missing_pkg or name.startswith(f"{missing_pkg}."):
+                raise ModuleNotFoundError(f"No module named '{name}'", name=name)
+            return real_import(name, *args, **kwargs)
+
+        with patch.dict(sys.modules), patch("builtins.__import__", side_effect=fake_import):
+            for mod_name in list(sys.modules):
+                if (
+                    mod_name == "class_generator"
+                    or mod_name.startswith("class_generator.")
+                    or mod_name == missing_pkg
+                    or mod_name.startswith(f"{missing_pkg}.")
+                ):
+                    sys.modules.pop(mod_name, None)
+
+            with pytest.raises(ModuleNotFoundError) as exc_info:
+                importlib.import_module("class_generator.cli")
+
+        exc = exc_info.value
+        assert "dev dependencies" in str(exc)
+        assert "uv sync --all-extras" in str(exc)
+        assert "uv run class-generator" in str(exc)
+        assert f"No module named '{exc.name}'" in str(exc)
+        assert (exc.name or "").split(".")[0] == missing_pkg
+        assert isinstance(exc.__cause__, ModuleNotFoundError)
+
+    def test_unrelated_module_not_found_propagates_unchanged(self) -> None:
+        """Unrelated ModuleNotFoundError is re-raised without rewriting."""
+        real_import = builtins.__import__
+        original_exc = ModuleNotFoundError("No module named 'some_unrelated_pkg'", name="some_unrelated_pkg")
+
+        def fake_import(name: str, *args: Any, **kwargs: Any) -> Any:
+            if name == "cloup":
+                raise original_exc
+            return real_import(name, *args, **kwargs)
+
+        with patch.dict(sys.modules), patch("builtins.__import__", side_effect=fake_import):
+            sys.modules.pop("class_generator.cli", None)
+            with pytest.raises(ModuleNotFoundError) as exc_info:
+                importlib.import_module("class_generator.cli")
+
+        assert exc_info.value is original_exc

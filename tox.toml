@@ -4,7 +4,7 @@ env_list = ["unittests", "validate-generated"]
 [env.unittests]
 description = "Run unittests"
 deps = ["uv"]
-commands = [["uv", "run", "--group", "tests", "pytest"]]
+commands = [["uv", "run", "--extra", "mcp", "--group", "tests", "pytest"]]
 
 [env.validate-generated]
 description = "Verify ocp_resources generated files match class-generator output (no file is modified)"

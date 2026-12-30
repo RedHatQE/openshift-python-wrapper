@@ -5,19 +5,19 @@ Python wrapper for kubernetes-python-client providing simplified CRUD and resour
 ## Commands
 
 - **Package manager**: `uv` — NEVER use `python` or `pip` directly
-- Build/sync: `uv sync`
-- Test all: `uv run --group tests pytest`
-- Test specific: `uv run --group tests pytest tests/test_daemonset.py`
+- Build/sync: `uv sync --extra mcp` (or `uv sync --all-extras --all-groups`)
+- Test all: `uv run --extra mcp --group tests pytest`
+- Test specific: `uv run --extra mcp --group tests pytest tests/test_daemonset.py`
 - Lint: `prek run`
 - Pre-commit setup: `prek install`
-- Generate resource: `class-generator --kind Pod --overwrite`
-- Full verify: `prek run && uv run --group tests pytest`
+- Generate resource: `uv run class-generator --kind Pod --overwrite`
+- Full verify: `prek run && uv run --extra mcp --group tests pytest`
 
 ## Definition of Done
 
 A task is complete when ALL pass:
 1. `prek run` exits 0 (ruff, mypy, flake8, detect-secrets, gitleaks)
-2. `uv run --group tests pytest` exits 0 — coverage ≥ 65%
+2. `uv run --extra mcp --group tests pytest` exits 0 — coverage ≥ 65%
 3. Type hints on all new code (enforced by mypy)
 4. Committed with message: `type(scope): description`
 
