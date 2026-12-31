@@ -586,6 +586,7 @@ class Resource(ResourceConstants):
         OADP_OPENSHIFT_IO: str = "oadp.openshift.io"
         OBSERVABILITY_OPEN_CLUSTER_MANAGEMENT_IO: str = "observability.open-cluster-management.io"
         OCS_OPENSHIFT_IO: str = "ocs.openshift.io"
+        OLM_OPERATORFRAMEWORK_IO: str = "olm.operatorframework.io"
         OPENTELEMETRY_IO: str = "opentelemetry.io"
         OPERATOR_AUTHORINO_KUADRANT_IO: str = "operator.authorino.kuadrant.io"
         OPERATOR_OPEN_CLUSTER_MANAGEMENT_IO: str = "operator.open-cluster-management.io"
