@@ -1,10 +1,11 @@
 # Settings of github-webhook-server for this repository.
 # Reference: https://github.com/myk-org/github-webhook-server/blob/main/docs/configuration-reference.md
 
-# Do not run a check when a pull request changes only files that the check never reads.
+# A check is reported as skipped, which counts for merging, when a pull request changes only files
+# that match its patterns. List only files that the check does not read.
+# The tests check the code examples in docs/*.md, so docs/ is not in the list.
 skip-checks-if-only-changed:
   tox:
-    - "**/*.md"
-    - "docs/**"
+    - "*.md"
     - ".github/**"
     - "OWNERS"
