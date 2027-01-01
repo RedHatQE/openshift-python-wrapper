@@ -1,0 +1,8 @@
+# Settings of github-webhook-server for this repository.
+# Reference: https://github.com/myk-org/github-webhook-server/blob/main/docs/configuration-reference.md
+
+# Do not run a check when a pull request changes only files that match its patterns.
+skip-checks-if-only-changed:
+  tox:
+    - "**/*.md"
+    - "docs/**"
